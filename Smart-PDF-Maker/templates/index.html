@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart PDF Maker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-icon">▤</span> Smart PDF Maker</a>
+      <span class="pill">AI POWERED</span>
+    </header>
+
+    <main class="main-card">
+      <section class="hero">
+        <p class="eyebrow">CREATE YOUR OWN STUDY NOTES</p>
+        <h1>Turn any topic into a<br><span>beautiful PDF.</span></h1>
+        <p class="subtext">Enter a topic, generate clear information, edit it, and download your PDF.</p>
+      </section>
+
+      <section class="panel">
+        <label for="topic">Enter your topic</label>
+        <input id="topic" type="text" maxlength="180" placeholder="Example: What is Upstash?" />
+
+        <div class="two-col">
+          <div>
+            <label for="language">Language</label>
+            <select id="language">
+              <option>Hindi + English</option>
+              <option>Hindi</option>
+              <option>English</option>
+            </select>
+          </div>
+          <div>
+            <label for="detail">Explanation level</label>
+            <select id="detail">
+              <option value="detailed">Detailed</option>
+              <option value="beginner">Beginner friendly</option>
+              <option value="exam-ready">Exam ready</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="generateBtn" class="primary">✦ Generate with AI</button>
+          <button id="manualBtn" class="secondary">Write manually</button>
+        </div>
+
+        <div id="status" class="status" aria-live="polite"></div>
+
+        <div id="editorSection" class="editor-section hidden">
+          <div class="editor-heading">
+            <div>
+              <h2>Your information</h2>
+              <p>Edit the content before creating the PDF.</p>
+            </div>
+            <span class="editable-tag">EDITABLE</span>
+          </div>
+          <textarea id="content" spellcheck="true" placeholder="Your generated notes will appear here..."></textarea>
+          <button id="pdfBtn" class="primary full">▣ Create & Download PDF</button>
+        </div>
+      </section>
+
+      <section class="features">
+        <div><span>01</span><b>Detailed explanation</b><small>Beginner-friendly notes</small></div>
+        <div><span>02</span><b>Editable content</b><small>Review before export</small></div>
+        <div><span>03</span><b>PDF download</b><small>Clean study format</small></div>
+      </section>
+      <p class="note">AI-generated information can contain mistakes. Review important facts before using the PDF.</p>
+    </main>
+    <footer>Made for learning • Smart PDF Maker</footer>
+  </div>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
