@@ -6,7 +6,7 @@
 - Generated content को PDF बनाने से पहले edit कर सकते हैं।
 - Manual mode में अपनी जानकारी paste करके PDF बना सकते हैं।
 - PDF में title, headings, code blocks और page numbers आते हैं।
-- Animated blue background के साथ light और dark themes के बीच switch कर सकते हैं।
+- Animated background के साथ light/dark mode और blue, violet, green या rose color themes चुन सकते हैं।
 
 ## 1. जरूरी चीजें
 - Python 3.10 या नया

@@ -10,6 +10,8 @@ const pdfBtn = document.getElementById("pdfBtn");
 const themeToggle = document.getElementById("themeToggle");
 const themeIcon = document.getElementById("themeIcon");
 const themeLabel = document.getElementById("themeLabel");
+const colorButtons = document.querySelectorAll(".theme-color");
+const colorModes = ["blue", "violet", "green", "rose"];
 
 function setTheme(theme) {
   const isDark = theme === "dark";
@@ -24,6 +26,20 @@ function setTheme(theme) {
 setTheme(document.documentElement.dataset.theme || "light");
 themeToggle.addEventListener("click", () => {
   setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+});
+
+function setColorMode(color) {
+  const selectedColor = colorModes.includes(color) ? color : "blue";
+  document.documentElement.dataset.color = selectedColor;
+  colorButtons.forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.color === selectedColor));
+  });
+  localStorage.setItem("smart-pdf-color", selectedColor);
+}
+
+setColorMode(document.documentElement.dataset.color || "blue");
+colorButtons.forEach((button) => {
+  button.addEventListener("click", () => setColorMode(button.dataset.color));
 });
 
 function setStatus(message, isError=false) {

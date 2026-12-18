@@ -6,8 +6,10 @@
   <title>Smart PDF Maker</title>
   <script>
     const savedTheme = localStorage.getItem("smart-pdf-theme");
+    const savedColor = localStorage.getItem("smart-pdf-color");
     const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
     document.documentElement.dataset.theme = savedTheme || (systemPrefersDark ? "dark" : "light");
+    document.documentElement.dataset.color = ["blue", "violet", "green", "rose"].includes(savedColor) ? savedColor : "blue";
   </script>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
@@ -17,6 +19,20 @@
       <a class="brand" href="#"><span class="brand-icon">▤</span> Smart PDF Maker</a>
       <div class="topbar-actions">
         <span class="pill">AI POWERED</span>
+        <div class="theme-colors" role="group" aria-label="Choose a color theme">
+          <button class="theme-color" data-color="blue" type="button" aria-label="Blue theme" aria-pressed="true" title="Blue">
+            <span class="theme-color-swatch"></span>
+          </button>
+          <button class="theme-color" data-color="violet" type="button" aria-label="Violet theme" aria-pressed="false" title="Violet">
+            <span class="theme-color-swatch"></span>
+          </button>
+          <button class="theme-color" data-color="green" type="button" aria-label="Green theme" aria-pressed="false" title="Green">
+            <span class="theme-color-swatch"></span>
+          </button>
+          <button class="theme-color" data-color="rose" type="button" aria-label="Rose theme" aria-pressed="false" title="Rose">
+            <span class="theme-color-swatch"></span>
+          </button>
+        </div>
         <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
           <span id="themeIcon" aria-hidden="true">☾</span>
           <span id="themeLabel">Dark mode</span>
