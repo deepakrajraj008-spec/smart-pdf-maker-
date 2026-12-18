@@ -4,13 +4,24 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Smart PDF Maker</title>
+  <script>
+    const savedTheme = localStorage.getItem("smart-pdf-theme");
+    const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.dataset.theme = savedTheme || (systemPrefersDark ? "dark" : "light");
+  </script>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
   <div class="app-shell">
     <header class="topbar">
       <a class="brand" href="#"><span class="brand-icon">▤</span> Smart PDF Maker</a>
-      <span class="pill">AI POWERED</span>
+      <div class="topbar-actions">
+        <span class="pill">AI POWERED</span>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+          <span id="themeIcon" aria-hidden="true">☾</span>
+          <span id="themeLabel">Dark mode</span>
+        </button>
+      </div>
     </header>
 
     <main class="main-card">

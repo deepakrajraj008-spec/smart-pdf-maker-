@@ -7,6 +7,24 @@ const editorSection = document.getElementById("editorSection");
 const generateBtn = document.getElementById("generateBtn");
 const manualBtn = document.getElementById("manualBtn");
 const pdfBtn = document.getElementById("pdfBtn");
+const themeToggle = document.getElementById("themeToggle");
+const themeIcon = document.getElementById("themeIcon");
+const themeLabel = document.getElementById("themeLabel");
+
+function setTheme(theme) {
+  const isDark = theme === "dark";
+  document.documentElement.dataset.theme = isDark ? "dark" : "light";
+  themeIcon.textContent = isDark ? "☀" : "☾";
+  themeLabel.textContent = isDark ? "Light mode" : "Dark mode";
+  themeToggle.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} mode`);
+  themeToggle.setAttribute("aria-pressed", String(isDark));
+  localStorage.setItem("smart-pdf-theme", isDark ? "dark" : "light");
+}
+
+setTheme(document.documentElement.dataset.theme || "light");
+themeToggle.addEventListener("click", () => {
+  setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+});
 
 function setStatus(message, isError=false) {
   statusEl.textContent = message;
